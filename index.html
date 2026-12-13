@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你是誰｜準備離婚的我和負責律師睡了</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Chakra+Petch:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09070a;--bg2:#120c10;--card:#16101a;--line:rgba(201,163,90,.22);--wine:#c4344c;--wine2:#7d1a2c;--rose:#e88a9a;--gold:#d8b36a;--paper:#efe6d6;--ink:#1c1416;--mute:#9a8c88;--sil:#b9c9c6;
+--sans:"Noto Sans TC","Noto Sans JP","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif TC","Noto Serif JP","Noto Serif KR",serif;--tech:"Chakra Petch",sans-serif;--it:"Cormorant Garamond",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--paper);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+.wrap{max-width:600px;margin:0 auto;padding:0 20px}
+.eb{font-family:var(--tech);font-size:12px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.grad{background:linear-gradient(100deg,var(--rose),var(--wine) 45%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* topbar */
+.top{position:sticky;top:0;z-index:40;background:rgba(9,7,10,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{height:58px;display:flex;align-items:center;gap:10px}
+.logo{font-family:var(--tech);letter-spacing:.24em;font-size:14px;color:var(--gold);font-weight:600}
+.pill{margin-left:auto;display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:99px;padding:3px}
+.pill button{white-space:nowrap;background:none;border:0;color:var(--mute);font:500 12px var(--sans);padding:5px 10px;border-radius:99px;cursor:pointer;transition:.25s}
+.pill button.on{background:var(--paper);color:var(--ink)}
+.clock{font-family:var(--tech);font-size:12px;color:var(--rose);border:1px solid rgba(196,52,76,.6);border-radius:6px;padding:4px 8px;white-space:nowrap}
+@media(max-width:420px){.clock{display:none}.logo{font-size:12px;letter-spacing:.14em}.pill button{padding:5px 8px;font-size:11px}}
+/* hero */
+.hero{position:relative;height:min(78vh,640px);overflow:hidden}
+.hero .duo{position:absolute;inset:0;display:flex}
+.hero .duo div{flex:1;background-size:cover;background-position:center 15%;animation:kb 16s ease-in-out infinite alternate}
+.hero .duo div:last-child{animation-delay:-8s}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16) translateY(-12px)}}
+.hero .seam{position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-1px);background:linear-gradient(transparent,var(--gold),var(--wine),transparent);box-shadow:0 0 18px var(--wine);z-index:2}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,7,10,.3),transparent 30%,rgba(9,7,10,.6) 70%,var(--bg))}
+.hero .tag{position:absolute;z-index:3;bottom:18px;font-family:var(--tech);font-size:11px;letter-spacing:.2em;padding:4px 10px;border-radius:99px;background:rgba(9,7,10,.6);border:1px solid var(--line)}
+.hero .tag.l{left:14px;color:var(--gold)}.hero .tag.r{right:14px;color:var(--sil)}
+.intro{padding:18px 0 10px}
+.intro h1{font-family:var(--serif);font-size:clamp(44px,13vw,76px);font-weight:900;line-height:1.05;margin:10px 0 6px;letter-spacing:.06em}
+.intro .h1s{font-family:var(--tech);letter-spacing:.34em;font-size:14px;color:var(--paper);opacity:.85}
+.intro .lead{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.7;margin-top:22px}
+.intro .lead b{color:var(--rose)}
+.intro .hint{font-size:13px;color:var(--mute);margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;margin-top:26px;overflow:hidden}
+.stats div{padding:16px 4px;text-align:center;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{display:block;font-family:var(--tech);font-size:26px;line-height:1.2}
+.stats span{font-size:11px;color:var(--mute)}
+.c1{color:var(--rose)}.c2{color:var(--gold)}.c3{color:var(--wine)}.c4{color:var(--sil)}
+/* notice */
+.notice{margin-top:34px;border-radius:24px;padding:14px;background:linear-gradient(160deg,#1d1219,#0e0a0d);border:1px solid rgba(196,52,76,.35);box-shadow:0 0 0 6px rgba(196,52,76,.05),0 30px 60px -30px #000}
+.nbar{display:flex;align-items:center;gap:6px;font-family:var(--tech);font-size:11px;color:var(--mute);letter-spacing:.12em;padding:2px 6px 12px}
+.nbar i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.nbody{background:var(--paper);color:var(--ink);border-radius:16px;padding:22px 20px;position:relative;overflow:hidden}
+.nbody::after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;border:2px solid rgba(196,52,76,.25)}
+.nbody .seal{display:inline-block;font-size:12px;color:var(--wine);border:1px solid var(--wine);border-radius:99px;padding:2px 10px;margin-bottom:12px}
+.nbody h3{font-family:var(--serif);font-size:22px;line-height:1.45;margin-bottom:10px}
+.nbody h3 em{font-style:normal;color:var(--wine)}
+.nbody p{font-size:14px;color:#4a3c38}
+.chips{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:16px}
+.chips span{font-size:13px;background:rgba(28,20,22,.06);border:1px solid rgba(28,20,22,.12);border-radius:99px;padding:4px 12px}
+/* sections */
+section{padding:90px 0 10px}
+.sh h2{font-family:var(--serif);font-size:34px;font-weight:900;margin:8px 0 8px;letter-spacing:.04em}
+.sh p{color:#c9bcb4;font-size:15px}
+.rv{opacity:0;transform:translateY(26px);transition:1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+.nimg{height:200px;border-radius:16px;background-size:cover;background-position:center 40%;margin-bottom:-56px;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);animation:kb 18s ease-in-out infinite alternate}
+.nbody{z-index:1}
+.chibi{display:block;width:150px;height:170px;object-fit:contain;margin:4px auto 6px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));animation:hop .7s .2s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes hop{from{opacity:0;transform:translateY(30px) scale(.6)}}
+.stk{width:150px;animation:hop .6s cubic-bezier(.3,1.6,.5,1) both;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5))}
+.msg.sticker .bub{background:none;border:0;padding:0}
+.labimg{height:210px;background-size:cover;background-position:center 45%;-webkit-mask-image:linear-gradient(#000 50%,transparent);mask-image:linear-gradient(#000 50%,transparent)}
+.lab .lab-top{margin-top:-70px;position:relative}
+.cardwrap{position:relative;max-width:460px;margin:0 auto}
+.peek{position:absolute;right:-18px;bottom:-46px;width:132px;z-index:5;pointer-events:none;filter:drop-shadow(0 10px 16px rgba(0,0,0,.6));animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.photo img{width:100%;height:100%;object-fit:contain;writing-mode:horizontal-tb}
+.photo.has{padding:4px}
+@media(max-width:480px){.peek{width:104px;right:-6px;bottom:-40px}}
+/* chat */
+.phone{margin-top:26px;border-radius:30px;border:1px solid var(--line);background:var(--bg2);overflow:hidden;box-shadow:0 40px 80px -40px #000}
+.ph-h{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
+.av{width:44px;height:44px;border-radius:50%;background-size:cover;background-position:center 18%;border:1px solid var(--line);flex:none}
+.ph-h b{display:block;font-size:15px}.ph-h small{font-size:11px;color:var(--mute)}
+.ph-h .on{margin-left:auto;font-size:11px;color:#7fd3a6;display:flex;align-items:center;gap:6px}
+.ph-h .on::before{content:"";width:7px;height:7px;border-radius:50%;background:#7fd3a6;box-shadow:0 0 8px #7fd3a6}
+.log{padding:18px 14px 8px;min-height:340px;max-height:560px;overflow-y:auto;scroll-behavior:smooth;background:radial-gradient(circle at 80% 0%,rgba(196,52,76,.08),transparent 60%)}
+.msg{display:flex;gap:8px;margin-bottom:12px;animation:pop .35s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.msg .av{width:30px;height:30px}
+.bub{max-width:78%;background:#221821;border:1px solid rgba(255,255,255,.05);border-radius:4px 16px 16px 16px;padding:9px 13px;font-size:14.5px}
+.msg.me{justify-content:flex-end}.msg.me .bub{background:var(--wine);border-color:var(--wine);border-radius:16px 4px 16px 16px;color:#fff}
+.typing .bub{display:flex;gap:4px;padding:13px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.4}}
+.qn{font-family:var(--tech);font-size:10px;color:var(--gold);letter-spacing:.2em;display:block}
+.replies{padding:12px 14px 16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px;min-height:64px}
+.replies button{background:transparent;border:1px solid rgba(232,138,154,.45);color:var(--paper);border-radius:14px;padding:10px 14px;font:14px var(--sans);text-align:left;cursor:pointer;transition:.2s}
+.replies button:hover{background:rgba(196,52,76,.18);border-color:var(--rose)}
+.spcard{background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 18px;position:relative;overflow:hidden;min-width:220px}
+.spcard .k{font-family:var(--tech);font-size:10px;letter-spacing:.2em;color:var(--wine)}
+.spcard b{display:block;font-family:var(--serif);font-size:30px;font-weight:900;letter-spacing:.12em;line-height:1.3}
+.spcard i{font-family:var(--it);color:var(--wine);font-size:15px}
+.spcard p{font-size:13px;margin-top:6px;color:#4a3c38}
+.spcard .st{position:absolute;right:10px;top:10px;width:64px;height:64px;border:2px solid var(--wine);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--wine);font:600 10px var(--tech);letter-spacing:.1em;transform:rotate(-14deg) scale(2);opacity:0;animation:stamp .45s .4s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{to{opacity:.85;transform:rotate(-14deg) scale(1)}}
+.sel{width:100%;margin-top:4px;background:#221821;color:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font:14px var(--sans)}
+/* lab */
+.lab{margin-top:26px;border-radius:24px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.lab-top{display:flex;align-items:center;gap:18px;padding:22px 20px;background:radial-gradient(circle at 20% 50%,rgba(196,52,76,.18),transparent 60%)}
+.orb{width:108px;height:108px;border-radius:50%;flex:none;position:relative;background:conic-gradient(from 0deg,var(--a),var(--b),var(--c),var(--a));animation:spin 9s linear infinite;filter:saturate(1.1);box-shadow:0 0 40px -6px var(--b)}
+.orb::after{content:"";position:absolute;inset:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),transparent 40%),radial-gradient(circle,var(--b),var(--a));filter:blur(2px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.lab-top h4{font-family:var(--serif);font-size:20px;line-height:1.5}
+.lab-top small{display:block;font-family:var(--tech);font-size:11px;letter-spacing:.16em;color:var(--mute);margin-bottom:4px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:4px 16px 16px}
+.slot{position:relative;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px 10px 14px;cursor:pointer;transition:.25s;background:rgba(255,255,255,.02);min-height:96px}
+.slot .n{font-family:var(--tech);font-size:10px;color:var(--gold);letter-spacing:.14em}
+.slot .v{font-family:var(--serif);font-size:16px;font-weight:700;line-height:1.35;margin-top:6px;transition:filter .15s;word-break:keep-all;padding-right:4px}
+.slot .dot{position:absolute;left:10px;right:10px;bottom:8px;height:3px;border-radius:3px}
+.slot.act{border-color:var(--rose);box-shadow:0 0 0 3px rgba(196,52,76,.18),0 0 24px -6px var(--wine);background:rgba(196,52,76,.08)}
+.slot.spin .v{filter:blur(3px);opacity:.6}
+.slot .lk{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:12px;background:none;color:var(--mute);cursor:pointer}
+.slot.locked .lk{background:var(--wine);border-color:var(--wine);color:#fff}
+.slot.locked{border-color:rgba(196,52,76,.6)}
+.bench{padding:4px 16px 8px;border-top:1px dashed rgba(255,255,255,.1)}
+.bl{font-size:11px;color:var(--mute);margin:14px 2px 8px;letter-spacing:.06em}
+.cats{display:flex;flex-wrap:wrap;gap:6px}
+.cats button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.12);border-radius:99px;color:#d8c9bf;font:13px var(--sans);padding:5px 12px 5px 9px;cursor:pointer;transition:.2s}
+.cats button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.cats button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.pal{display:flex;flex-wrap:wrap;gap:6px;max-height:208px;overflow-y:auto;padding:2px 2px 18px;-webkit-mask-image:linear-gradient(#000 85%,transparent);mask-image:linear-gradient(#000 85%,transparent)}
+.pal button{display:flex;align-items:center;gap:6px;background:#1d151c;border:1px solid rgba(255,255,255,.07);border-radius:10px;color:var(--paper);font:13px var(--sans);padding:6px 10px;cursor:pointer;transition:.15s}
+.pal button i{width:8px;height:8px;border-radius:50%;flex:none}
+.pal button:hover{border-color:var(--rose);transform:translateY(-1px)}
+.pal button.used{background:rgba(196,52,76,.25);border-color:var(--wine)}
+.cnt{font-family:var(--tech);font-size:11px;color:var(--mute);letter-spacing:.1em}
+.barcode{height:34px;margin:8px 20px 0;background:repeating-linear-gradient(90deg,var(--paper) 0 2px,transparent 2px 4px,var(--paper) 4px 5px,transparent 5px 9px,var(--paper) 9px 12px,transparent 12px 14px);opacity:.25}
+.lab-f{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 20px;gap:12px}
+.lab-f p{font-size:12px;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(100deg,var(--wine),#9b2238);color:#fff;border:0;border-radius:99px;padding:12px 22px;font:700 14px var(--sans);letter-spacing:.08em;cursor:pointer;box-shadow:0 10px 30px -10px var(--wine);transition:.25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px -10px var(--wine)}
+.btn.big{padding:16px 30px;font-size:16px}
+/* form */
+.banner{position:relative;margin-top:26px;border-radius:24px;overflow:hidden;height:220px}
+.banner div{position:absolute;inset:0;background-size:cover;background-position:center 30%;transition:transform 6s}
+.banner:hover div{transform:scale(1.06)}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,7,10,.9),rgba(9,7,10,.2))}
+.banner p{position:absolute;z-index:2;left:22px;bottom:20px;right:40%;font-family:var(--serif);font-size:17px;font-weight:700;line-height:1.6}
+.banner p small{display:block;font-family:var(--tech);font-size:11px;color:var(--rose);letter-spacing:.2em;margin-bottom:4px}
+.form{margin-top:14px;border-radius:24px;background:var(--card);border:1px solid var(--line);padding:22px 20px}
+.fixed{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#d8c9bf;background:rgba(196,52,76,.1);border:1px solid rgba(196,52,76,.3);border-radius:14px;padding:12px 14px;margin-bottom:22px}
+.fixed b{font-family:var(--tech);color:var(--rose);font-size:12px;padding-top:1px}
+.fld{margin-bottom:18px}
+.fld label{display:block;font-size:12px;color:var(--mute);margin-bottom:6px;letter-spacing:.06em}
+.fld label em{color:var(--rose);font-style:normal}
+.fld input,.fld textarea,.fld select{width:100%;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--paper);font:15px var(--sans);padding:11px 14px;outline:none;transition:.25s}
+.fld input:focus,.fld textarea:focus,.fld select:focus{border-color:var(--rose);background:rgba(196,52,76,.06);box-shadow:0 0 0 3px rgba(196,52,76,.12)}
+.fld select option{background:#16101a}
+.fld textarea{min-height:90px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:var(--paper);padding:10px 0;font:14px var(--sans);cursor:pointer;transition:.2s}
+.seg button.on{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+/* id card */
+.cardbox{perspective:1400px;margin:26px auto 0;max-width:460px}
+.card{position:relative;width:100%;aspect-ratio:1.586;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,.8,.2,1);cursor:pointer}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:16px 18px;overflow:hidden;color:var(--ink);background:linear-gradient(135deg,#f3ebdc,#e1d3bb);box-shadow:0 30px 60px -24px #000,0 0 0 1px rgba(216,179,106,.5)}
+.face::before{content:"";position:absolute;inset:0;background:repeating-radial-gradient(circle at 110% -10%,transparent 0 10px,rgba(196,52,76,.045) 10px 11px);pointer-events:none}
+.face::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,180,200,.35) 47%,rgba(180,230,255,.35) 53%,transparent 60%);animation:holo 4.5s infinite;pointer-events:none}
+@keyframes holo{from{transform:translateX(-60%)}55%,to{transform:translateX(60%)}}
+.back{transform:rotateY(180deg);background:linear-gradient(135deg,#2a1820,#120b0f);color:var(--paper)}
+.ch{display:flex;justify-content:space-between;font-size:10px;padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid rgba(28,20,22,.2)}
+.back .ch{border-color:rgba(216,179,106,.3)}
+.ch b{font-size:12px;letter-spacing:.2em}.ch span{font-family:var(--tech);color:var(--wine);letter-spacing:.1em}
+.back .ch span{color:var(--gold)}
+.cg{display:flex;gap:14px;position:relative;z-index:1}
+.photo{width:29%;aspect-ratio:3/4;border-radius:8px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--a,#e9c9c0),var(--b,#c4344c));color:#fff;font-family:var(--serif);font-weight:900;font-size:clamp(22px,6.5vw,34px);writing-mode:vertical-rl;letter-spacing:.2em;text-shadow:0 2px 10px rgba(0,0,0,.25)}
+.cf{flex:1;font-size:clamp(10px,2.9vw,13px);line-height:1.5}
+.cf div{display:flex;gap:8px;border-bottom:1px dotted rgba(28,20,22,.2);padding:3px 0}
+.cf i{font-style:normal;color:#7a6a62;min-width:4.4em;font-size:.86em;padding-top:1px}
+.mrz{position:absolute;left:18px;right:18px;bottom:12px;font-family:monospace;font-size:clamp(8px,2.3vw,10px);letter-spacing:.12em;color:rgba(28,20,22,.5);white-space:nowrap;overflow:hidden}
+.bk{position:relative;z-index:1;font-size:clamp(10px,2.9vw,13px)}
+.bk .mk{margin:4px 0 10px;padding:10px 14px;border:1px solid var(--gold);border-radius:10px}
+.bk .mk small{display:block;font-family:var(--tech);font-size:.8em;color:var(--gold);letter-spacing:.2em}
+.bk .mk b{font-family:var(--serif);font-size:1.7em;letter-spacing:.3em}
+.bk p{color:#c9bcb4;margin-top:3px}
+.bk .st{position:absolute;right:0;bottom:-8px;width:76px;height:76px;border:2px solid var(--wine);border-radius:50%;color:var(--rose);display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(12deg);font-weight:900;font-size:11px;line-height:1.3}
+.tap{text-align:center;font-size:12px;color:var(--mute);margin-top:12px}
+.out{margin-top:24px;border-radius:18px;background:var(--card);border:1px solid var(--line);padding:18px;font-size:13.5px;white-space:pre-wrap;color:#d8c9bf;max-height:320px;overflow:auto;line-height:1.75;position:relative}
+.out::before{content:"PERSONA.TXT";display:block;font-family:var(--tech);font-size:10px;letter-spacing:.2em;color:var(--gold);margin-bottom:8px}
+.cta{text-align:center;margin-top:20px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);background:var(--paper);color:var(--ink);padding:12px 22px;border-radius:99px;font-size:14px;opacity:0;transition:.4s;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* end */
+.end{position:relative;margin-top:100px}
+.end .pair{display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:24px;overflow:hidden;position:relative}
+.end .pair img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#1a1216}
+.end .pair::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(9,7,10,.95))}
+.end .txt{position:absolute;left:0;right:0;bottom:26px;text-align:center;z-index:2}
+.end h3{font-family:var(--serif);font-size:clamp(18px,5vw,24px);letter-spacing:.12em;line-height:1.6}
+footer{text-align:center;font-size:11px;color:var(--mute);padding:40px 0 60px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="logo">LINHAI.REGISTRY</div>
+  <div class="pill" id="lang"><button data-l="zh">繁中</button><button data-l="en">EN</button><button data-l="ko">한국어</button><button data-l="ja">日本語</button></div>
+  <div class="clock" id="clock"></div>
+</div></div>
+
+<header class="hero">
+  <div class="duo"><div style="background-image:url(https://cdn.caveduck.io/charim-standard/5ea9a2e3-bc5e-418a-8182-05f25a92580d)"></div><div style="background-image:url(https://cdn.caveduck.io/charim-standard/15f7280e-0a79-41c6-bf8d-33148c08c70c)"></div></div>
+  <div class="seam"></div>
+  <span class="tag l">HUSBAND // 紀衍之</span><span class="tag r">LAWYER // 宋遲</span>
+</header>
+
+<div class="wrap">
+  <div class="intro">
+    <div class="eb">REGISTRY // LINHAI // SECOND GENDER</div>
+    <h1 class="grad" data-t="title"></h1>
+    <div class="h1s">BEFORE YOU SIGN</div>
+    <p class="lead" data-t="lead"></p>
+    <p class="hint" data-t="hint"></p>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <div class="notice rv">
+    <div class="nimg" style="background-image:url(img/court.webp)"></div>
+    <div class="nbar"><i style="background:#e0566e"></i><i style="background:#d8b36a"></i><i style="background:#7fd3a6"></i>&nbsp; COURT NOTICE // NO.1213</div>
+    <div class="nbody">
+      <span class="seal" data-t="nseal"></span>
+      <h3 data-t="nh"></h3>
+      <p data-t="np"></p>
+      <div class="chips" id="nchips"></div>
+    </div>
+  </div>
+
+  <section id="s1" class="rv">
+    <div class="sh"><div class="eb">// 01 // INTAKE</div><h2 data-t="s1"></h2><p data-t="s1d"></p></div>
+    <div class="phone">
+      <div class="ph-h"><div class="av" style="background-image:url(https://cdn.caveduck.io/charim-standard/15f7280e-0a79-41c6-bf8d-33148c08c70c)"></div><div><b data-t="sname"></b><small data-t="sfirm"></small></div><span class="on" data-t="online"></span></div>
+      <div class="log" id="log"></div>
+      <div class="replies" id="rep"></div>
+    </div>
+  </section>
+
+  <section id="s2" class="rv">
+    <div class="sh"><div class="eb">// 02 // PHEROMONE</div><h2 data-t="s2"></h2><p data-t="s2d"></p></div>
+    <div class="lab" id="lab">
+      <div class="labimg" style="background-image:url(img/lab.webp)"></div>
+      <div class="lab-top"><div class="orb" id="orb"></div><div><small data-t="lab"></small><h4 id="scentLine"></h4></div></div>
+      <div class="slots" id="slots"></div>
+      <div class="bench"><div class="bl" data-t="cats"></div><div class="cats" id="cats"></div><div class="bl" data-t="pick"></div><div class="pal" id="pal"></div></div>
+      <div class="barcode"></div>
+      <div class="lab-f"><span class="cnt" id="cnt"></span><button class="btn" id="draw"><span data-t="draw"></span> ↻</button></div>
+    </div>
+  </section>
+
+  <section id="s3" class="rv">
+    <div class="sh"><div class="eb">// 03 // PARTICULARS</div><h2 data-t="s3"></h2><p data-t="s3d"></p></div>
+    <div class="banner"><div style="background-image:url(https://cdn.caveduck.io/charim-standard/0f60a9d3-3f0f-441b-b308-89e0fe1df0a7)"></div><p><small>CLIENT FILE</small><span data-t="bq"></span></p></div>
+    <div class="form">
+      <div class="fixed"><b>Ω</b><span data-t="fixed"></span></div>
+      <div class="two">
+        <div class="fld"><label><span data-t="f_name"></span> <em>*</em></label><input id="f_name"></div>
+        <div class="fld"><label data-t="f_nick"></label><input id="f_nick"></div>
+      </div>
+      <div class="fld"><label data-t="f_gender"></label><div class="seg" id="gnd"><button data-g="0"></button><button data-g="1"></button><button data-g="2"></button></div><input id="f_gother" style="display:none;margin-top:8px"></div>
+      <div class="fld"><label data-t="f_species"></label><select id="f_species"></select></div>
+      <div class="fld"><label data-t="f_hair"></label><input id="f_hair"></div>
+      <div class="two">
+        <div class="fld"><label data-t="f_eyes"></label><input id="f_eyes"></div>
+        <div class="fld"><label data-t="f_height"></label><input id="f_height"></div>
+      </div>
+      <div class="fld"><label data-t="f_body"></label><input id="f_body"></div>
+      <div class="fld"><label data-t="f_other"></label><textarea id="f_other"></textarea></div>
+    </div>
+  </section>
+
+  <section id="s4" class="rv">
+    <div class="sh"><div class="eb">// 04 // REGISTRATION</div><h2 data-t="s4"></h2><p data-t="s4d"></p></div>
+    <div class="cardwrap"><img class="peek" src="img/ji.webp" alt=""><div class="cardbox"><div class="card" id="card">
+      <div class="face front">
+        <div class="ch"><b data-t="cardT"></b><span>LINHAI · Ω</span></div>
+        <div class="cg"><div class="photo" id="c_ph_box"><span id="c_sp"></span></div>
+          <div class="cf">
+            <div><i data-t="f_name"></i><span id="c_name"></span></div>
+            <div><i data-t="f_gender"></i><span id="c_gender"></span></div>
+            <div><i data-t="c_2nd"></i><span>Omega</span></div>
+            <div><i data-t="f_species"></i><span id="c_species"></span></div>
+            <div><i data-t="c_ph"></i><span id="c_ph"></span></div>
+          </div></div>
+        <div class="mrz" id="mrz"></div>
+      </div>
+      <div class="face back">
+        <div class="ch"><b data-t="cardB"></b><span>No. 1213</span></div>
+        <div class="bk"><div class="mk"><small data-t="c_mark"></small><b>紀衍之</b></div><div data-t="c_status"></div><p data-t="c_note"></p><div class="st" data-t="c_stamp"></div></div>
+      </div>
+    </div></div></div>
+    <p class="tap" data-t="flip" style="margin-top:22px"></p>
+    <div class="out" id="out"></div>
+    <div class="cta"><button class="btn big" id="copy"><span data-t="copy"></span></button></div>
+  </section>
+
+  <div class="end rv">
+    <div class="pair"><img loading="lazy" src="https://i.postimg.cc/1PK6dZTx/ji-yan-zhi-yong-bao.gif" alt=""><img loading="lazy" src="https://i.postimg.cc/6wKnzQMF/song-chi-che-nei.gif" alt=""></div>
+    <div class="txt"><div class="eb">SEE YOU IN COURT</div><h3 data-t="endline"></h3></div>
+  </div>
+  <footer data-t="foot"></footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SP=[
+{id:"cat",n:{zh:"布偶貓",en:"Ragdoll Cat",ko:"랙돌 고양이",ja:"ラグドール"},l:"Felis catus",b:{zh:"平常軟綿綿的隨人抱，真要劃清界線時，連背影都不肯多留一秒。",en:"Soft and happy to be held most days; once a line is drawn, won't leave even a glance behind.",ko:"평소엔 말랑하게 안겨 있다가도, 선을 긋는 순간엔 뒷모습조차 1초도 남기지 않아요.",ja:"普段はふにゃりと抱かれるがまま。線を引くと決めたら、背中すら一秒も残さない。"}},
+{id:"rab",n:{zh:"安哥拉兔",en:"Angora Rabbit",ko:"앙고라 토끼",ja:"アンゴラウサギ"},l:"Oryctolagus cuniculus",b:{zh:"安靜、怕吵，看起來好欺負，真被逼進死角卻是會狠狠咬人的。",en:"Quiet, hates noise, looks easy to push around; back it into a corner and it bites hard.",ko:"조용하고 소음을 싫어해 만만해 보이지만, 궁지에 몰리면 세게 물어요.",ja:"静かで騒がしいのが苦手、弱そうに見える。でも追い詰められたら容赦なく噛む。"}},
+{id:"fox",n:{zh:"赤狐",en:"Red Fox",ko:"붉은여우",ja:"アカギツネ"},l:"Vulpes vulpes",b:{zh:"腦子裡有本明帳，越是笑得眉眼彎彎的時候，越沒打算手下留情。",en:"Keeps a clear ledger in their head; the sweeter the smile, the less mercy planned.",ko:"머릿속에 장부가 있어요. 눈웃음이 예쁠수록 봐줄 생각이 없다는 뜻이에요.",ja:"頭の中に帳簿がある。目を細めて笑う時ほど、手加減する気はない。"}},
+{id:"deer",n:{zh:"梅花鹿",en:"Sika Deer",ko:"꽃사슴",ja:"ニホンジカ"},l:"Cervus nippon",b:{zh:"性子靜，記性卻好得出奇，誰給過糖、誰劃過一刀，全都記得清清楚楚。",en:"Quiet by nature, with an uncanny memory: who gave sugar, who drew a blade, every bit of it.",ko:"성격은 조용한데 기억력이 남달라요. 누가 사탕을 줬는지, 누가 칼을 그었는지 전부 또렷이 기억해요.",ja:"性格は静か、でも記憶力は驚くほどいい。誰が飴をくれて、誰が刃を向けたか、全部覚えている。"}},
+{id:"dog",n:{zh:"薩摩耶",en:"Samoyed",ko:"사모예드",ja:"サモエド"},l:"Canis familiaris",b:{zh:"習慣對每個人都笑，連委屈到快撐不住的時候，嘴角還是彎的。",en:"Smiles at everyone out of habit; even close to breaking, the corners of the mouth stay up.",ko:"습관처럼 모두에게 웃어요. 서러워서 무너질 것 같을 때도 입꼬리는 올라가 있어요.",ja:"誰にでも笑うのが癖。悔しくて崩れそうな時でも、口角は上がったまま。"}},
+{id:"snow",n:{zh:"雪豹",en:"Snow Leopard",ko:"눈표범",ja:"ユキヒョウ"},l:"Panthera uncia",b:{zh:"極少見的掠食者 Omega，骨子裡帶著野性，這輩子沒學過怎麼低頭。",en:"A rare predator Omega, wild to the bone, never learned how to bow.",ko:"보기 드문 포식자 오메가. 뼛속까지 야성이 있어 고개 숙이는 법을 배운 적이 없어요.",ja:"滅多にいない捕食者のオメガ。骨の髄まで野性的で、頭の下げ方を知らない。"}},
+{id:"otter",n:{zh:"水獺",en:"Otter",ko:"수달",ja:"カワウソ"},l:"Lutra lutra",b:{zh:"愛水，睡覺時總得抓著點什麼才踏實，一被冷落就容易整晚睡不好。",en:"Loves water; needs something to hold to sleep soundly, and sleeps badly when left out in the cold.",ko:"물을 좋아하고, 뭔가를 꼭 쥐어야 푹 자요. 외면당하면 밤새 잠을 설쳐요.",ja:"水が好きで、何かを握っていないと落ち着いて眠れない。放っておかれると一晩中眠りが浅い。"}},
+{id:"rp",n:{zh:"小熊貓",en:"Red Panda",ko:"레서판다",ja:"レッサーパンダ"},l:"Ailurus fulgens",b:{zh:"慢熱又念舊，一旦縮回自己的窩裡，外頭再怎麼敲門也叫不動。",en:"Slow to warm, attached to the old; once back in the den, no knocking will bring them out.",ko:"낯을 가리고 옛것을 아껴요. 한번 자기 굴로 들어가면 아무리 문을 두드려도 안 나와요.",ja:"人見知りで懐古的。いったん巣に戻ったら、どれだけノックしても出てこない。"}}];
+const Q=[
+{q:{zh:"離婚協議書擺在餐桌上的那天晚上，你在做什麼？",en:"The night the divorce papers sat on the dining table, what were you doing?",ko:"이혼 합의서가 식탁 위에 놓여 있던 그날 밤, 당신은 무엇을 하고 있었나요?",ja:"離婚協議書が食卓に置かれていた夜、あなたは何をしていた？"},
+o:[[{zh:"坐在桌邊等他，涼掉的麵線端進廚房熱了第三次",en:"Waiting at the table, carrying the cold noodles back to reheat them a third time",ko:"식탁 옆에서 기다리며, 식은 국수를 세 번째 데우러 부엌에 들어갔다",ja:"食卓で待っていた。冷めた麺線を台所で温め直すのは三回目"},["deer","dog"]],
+[{zh:"時間到了就先睡，只在協議書旁壓了一張便條",en:"Went to bed on time, leaving only a note tucked beside the papers",ko:"시간이 되자 먼저 잤다. 합의서 옆에 메모 한 장만 눌러 두고",ja:"時間通りに先に寝た。協議書の横にメモを一枚挟んで"},["cat","rp"]],
+[{zh:"戴上眼鏡，把婚後財產清冊從頭到尾又核對一遍",en:"Put on your glasses and went through the marital asset ledger once more, top to bottom",ko:"안경을 쓰고 혼인 중 재산 목록을 처음부터 끝까지 다시 확인했다",ja:"眼鏡をかけて、婚姻中の財産目録を頭からもう一度確認した"},["fox","snow"]],
+[{zh:"一個人上頂樓吹冷風，不知不覺喝完半瓶酒",en:"Went up to the roof alone into the cold wind, and somehow finished half a bottle",ko:"혼자 옥상에 올라 찬바람을 맞다가, 어느새 술 반병을 비웠다",ja:"一人で屋上の冷たい風に当たり、気づけば酒を半分空けていた"},["snow","otter"]]]},
+{q:{zh:"調解室裡，紀衍之當著委員的面一把撕掉抑制貼。你當下的反應是：",en:"In the mediation room, Ji Yanzhi rips off his suppressant patch right in front of the mediator. Your first reaction:",ko:"조정실에서 지연지가 조정위원 앞에서 억제 패치를 확 떼어냈다. 당신의 반응은:",ja:"調停室で、紀衍之が委員の目の前で抑制パッチを引き剥がした。あなたの反応は："},
+o:[[{zh:"面不改色，轉頭請調解委員把這件事記進筆錄",en:"Not a flicker; you turn and ask the mediator to put it on the record",ko:"표정 하나 바꾸지 않고, 조정위원에게 조서에 기록해 달라고 한다",ja:"顔色一つ変えず、委員に調書へ記録するよう求める"},["fox","cat"]],
+[{zh:"腺體一陣發熱、腿有些軟，在桌底下死死掐住手心",en:"Your gland flares hot and your knees go weak; under the table you dig your nails into your palm",ko:"분비샘이 화끈 달아오르고 다리가 풀려, 탁자 밑에서 손바닥을 꽉 움켜쥔다",ja:"腺が熱を帯び、膝の力が抜ける。机の下で手のひらに爪を立てる"},["rab","deer"]],
+[{zh:"沒說一句話，直接推開椅子起身離席",en:"Without a word, you push back your chair and walk out",ko:"아무 말 없이 의자를 밀고 자리를 뜬다",ja:"一言も言わず、椅子を押しのけて席を立つ"},["snow","rp"]],
+[{zh:"偏頭看你的律師一眼，把場面交給他處理",en:"You glance at your lawyer and leave the scene to him",ko:"변호사를 힐끗 보고, 상황을 그에게 맡긴다",ja:"弁護士にちらりと目をやり、場を任せる"},["dog","otter"]]]},
+{q:{zh:"這幾年，身邊的人最常怎麼評價你？",en:"These past few years, how do the people around you usually describe you?",ko:"요 몇 년, 주변 사람들은 당신을 주로 어떻게 평가하나요?",ja:"ここ数年、周りの人はあなたをどう評価している？"},
+o:[[{zh:"脾氣好、好相處，什麼事都笑笑的",en:"Good-tempered, easy to be around, smiles through anything",ko:"성격 좋고 편하고, 무슨 일이든 웃어넘긴다",ja:"気立てがよく付き合いやすい、何でも笑って流す"},["dog","otter"]],
+[{zh:"長得漂亮，但骨子裡冷，很難真正走進去",en:"Beautiful, but cold underneath; hard to truly get close to",ko:"예쁘지만 속은 차가워서, 진짜로 다가가기 어렵다",ja:"綺麗だけど芯は冷たくて、本当の意味で近づけない"},["cat","snow"]],
+[{zh:"腦子清楚，帳算得比誰都精，沒人佔得了你便宜",en:"Clear-headed and sharper with numbers than anyone; nobody gets one over on you",ko:"머리가 맑고 누구보다 계산이 정확해서, 아무도 이득을 못 본다",ja:"頭が冴えていて計算は誰よりも正確、誰にも付け込ませない"},["fox","rp"]],
+[{zh:"看起來溫溫柔柔的，總讓人忍不住想多照顧一點",en:"Soft and gentle-looking; people can't help wanting to take care of you",ko:"부드럽고 다정해 보여서, 자꾸 챙겨주고 싶어진다",ja:"穏やかで優しそうに見えて、つい世話を焼きたくなる"},["rab","deer"]]]},
+{q:{zh:"難得不用應酬也沒官司的週末，你會怎麼過？",en:"A rare weekend with no dinners to attend and no case to fight. How do you spend it?",ko:"접대도 소송도 없는 귀한 주말, 어떻게 보내나요?",ja:"接待も裁判もない貴重な週末、どう過ごす？"},
+o:[[{zh:"關掉通知窩在沙發上，誰傳訊息都不回",en:"Notifications off, sunk into the couch, not answering anyone",ko:"알림을 끄고 소파에 파묻혀, 누가 연락해도 답하지 않는다",ja:"通知を切ってソファに沈み、誰の連絡にも返さない"},["cat","rp"]],
+[{zh:"往海邊跑，或者找間沒什麼人的泳池泡水",en:"Head for the sea, or find a near-empty pool to soak in",ko:"바다로 가거나, 사람 없는 수영장을 찾아 물에 몸을 담근다",ja:"海へ向かうか、人の少ないプールで水に浸かる"},["otter","dog"]],
+[{zh:"開車上山看霧，越安靜的地方越好",en:"Drive up the mountain to watch the fog; the quieter, the better",ko:"차를 몰고 산에 올라 안개를 본다. 조용할수록 좋다",ja:"車で山に登って霧を見る。静かな場所ほどいい"},["deer","snow"]],
+[{zh:"逛傳統市場或老街，買一堆漂亮但用不到的小東西",en:"Wander a traditional market or an old street, buying pretty things you'll never use",ko:"전통시장이나 옛 거리를 돌며, 예쁘지만 쓸 데 없는 소품을 잔뜩 산다",ja:"市場や古い街をぶらつき、綺麗だけど使わない小物を買い込む"},["rab","fox"]]]},
+{q:{zh:"真的氣到極點的時候，你身後的尾巴會：",en:"When you're truly furious, the tail behind you:",ko:"정말 화가 끝까지 났을 때, 당신의 꼬리는:",ja:"本気で怒りが頂点に達した時、あなたの尻尾は："},
+o:[[{zh:"整條炸開，毛全豎起來",en:"Bursts out, every hair on end",ko:"통째로 부풀어 털이 전부 곤두선다",ja:"一気に膨らんで、毛が全部逆立つ"},["cat","fox"]],
+[{zh:"煩躁地一下下拍打地面",en:"Thumps the floor again and again in irritation",ko:"짜증스럽게 바닥을 탁탁 친다",ja:"苛立って床を何度も叩く"},["rab","snow"]],
+[{zh:"緊緊夾起來藏好，不想讓人看出來",en:"Clamps down tight and hides, so no one can tell",ko:"꽉 말아 숨긴다. 들키고 싶지 않아서",ja:"きつく巻き込んで隠す。悟られたくないから"},["deer","dog"]],
+[{zh:"繞回自己腰側或懷裡抱著",en:"Curls back around your waist or into your arms",ko:"허리 쪽으로 감거나 품에 끌어안는다",ja:"腰に巻きつけるか、腕に抱える"},["rp","otter"]]]},
+{q:{zh:"搬離梧桐大道後，你替新租屋處買的第一樣東西是：",en:"After leaving Wutong Avenue, the first thing you bought for your new rental:",ko:"오동대로를 떠난 뒤, 새 셋집을 위해 처음 산 물건은:",ja:"梧桐大道を出て、新しい部屋のために最初に買ったものは："},
+o:[[{zh:"一盆好養的綠色植物",en:"An easy-to-keep green plant",ko:"키우기 쉬운 초록 화분 하나",ja:"育てやすい観葉植物"},["deer","rab"]],
+[{zh:"一張陷進去就爬不起來的懶骨頭",en:"A beanbag you sink into and can't climb out of",ko:"한번 빠지면 못 일어나는 빈백",ja:"沈んだら起き上がれないビーズクッション"},["rp","cat"]],
+[{zh:"請鎖匠來換了一把防盜等級更高的門鎖",en:"Had a locksmith fit a higher-security door lock",ko:"열쇠공을 불러 보안 등급이 더 높은 도어락으로 바꿨다",ja:"鍵屋を呼んで、防犯等級の高い錠に替えた"},["fox","snow"]],
+[{zh:"一台代步用的二手腳踏車",en:"A secondhand bicycle to get around",ko:"이동용 중고 자전거",ja:"移動用の中古自転車"},["dog","otter"]]]}];
+const CAT=[
+{zh:"花香",en:"Floral",ko:"플로럴",ja:"フローラル",c:"#e7a1b4"},
+{zh:"果香",en:"Fruity",ko:"프루티",ja:"フルーティ",c:"#e2485c"},
+{zh:"柑橘",en:"Citrus",ko:"시트러스",ja:"シトラス",c:"#f2c84a"},
+{zh:"甜香",en:"Gourmand",ko:"구르망",ja:"グルマン",c:"#c98a4a"},
+{zh:"茶與酒",en:"Tea & Spirits",ko:"차와 술",ja:"茶と酒",c:"#9a6a3e"},
+{zh:"草本辛香",en:"Herb & Spice",ko:"허브와 스파이스",ja:"ハーブとスパイス",c:"#6fa36a"},
+{zh:"木質",en:"Woody",ko:"우디",ja:"ウッディ",c:"#8a6a4a"},
+{zh:"潔淨自然",en:"Clean & Nature",ko:"클린과 자연",ja:"クリーンと自然",c:"#9cc7d3"}];
+const S=`茉莉|jasmine|재스민|ジャスミン|#f5f0dc|0
+梔子花|gardenia|치자꽃|クチナシ|#f2ecd6|0
+白玫瑰|white rose|흰 장미|白薔薇|#efe3e0|0
+鈴蘭|lily of the valley|은방울꽃|スズラン|#e8f0dc|0
+晚香玉|tuberose|튜베로즈|月下香|#f1e7cf|0
+薰衣草|lavender|라벤더|ラベンダー|#a493c9|0
+橙花|neroli|네롤리|ネロリ|#f3d9a3|0
+紫羅蘭|violet|바이올렛|スミレ|#7a5aa6|0
+櫻花|cherry blossom|벚꽃|桜|#f2c6cf|0
+鳶尾|iris|아이리스|アイリス|#6f6aa8|0
+雛菊|daisy|데이지|デイジー|#f4eaa0|0
+蓮花|lotus|연꽃|蓮|#efc4cf|0
+牡丹|peony|모란|牡丹|#e88aa6|0
+小蒼蘭|freesia|프리지아|フリージア|#f0d88a|0
+木蘭|magnolia|목련|木蓮|#f3e3e6|0
+白桃|white peach|백도|白桃|#f3c1b0|1
+荔枝|lychee|리치|ライチ|#f0d2d6|1
+青蘋果|green apple|청사과|青りんご|#b7d36b|1
+黑醋栗|blackcurrant|블랙커런트|カシス|#5b2140|1
+無花果|fig|무화과|イチジク|#8a4f63|1
+草莓|strawberry|딸기|苺|#e2485c|1
+櫻桃|cherry|체리|さくらんぼ|#a3263a|1
+鳳梨|pineapple|파인애플|パイナップル|#f0c24a|1
+青梅|green plum|청매실|青梅|#a7c06a|1
+椰子|coconut|코코넛|ココナッツ|#f4efe6|1
+芒果|mango|망고|マンゴー|#f2a83a|1
+哈密瓜|melon|멜론|メロン|#c9e09a|1
+西瓜|watermelon|수박|スイカ|#ea6a6a|1
+柿子|persimmon|감|柿|#e07a2e|1
+藍莓|blueberry|블루베리|ブルーベリー|#4a4f8a|1
+柚子|yuzu|유자|柚子|#f2d25c|2
+葡萄柚|grapefruit|자몽|グレープフルーツ|#ef8a6f|2
+檸檬皮|lemon peel|레몬 껍질|レモンの皮|#f4e06a|2
+佛手柑|bergamot|베르가못|ベルガモット|#d9d76a|2
+甜橙|sweet orange|스위트 오렌지|スイートオレンジ|#f2a03a|2
+血橙|blood orange|블러드 오렌지|ブラッドオレンジ|#c8452e|2
+萊姆|lime|라임|ライム|#9cc84a|2
+金桔|kumquat|금귤|金柑|#f0a82a|2
+橘子皮|tangerine peel|귤껍질|みかんの皮|#f08a2e|2
+香櫞|citron|시트론|シトロン|#e9e07a|2
+檸檬草|lemongrass|레몬그라스|レモングラス|#b8c86a|2
+苦橙葉|petitgrain|쁘띠그레인|プチグレン|#7fa35a|2
+柳橙汽水|orange soda|오렌지 소다|オレンジソーダ|#f7b85a|2
+檸檬塔|lemon tart|레몬 타르트|レモンタルト|#f2dc8a|2
+糖漬柑橘皮|candied peel|설탕 절임 귤껍질|ピールの砂糖漬け|#e89a4a|2
+香草|vanilla|바닐라|バニラ|#ead7a4|3
+焦糖|caramel|캐러멜|キャラメル|#b8743a|3
+蜂蜜|honey|꿀|蜂蜜|#e0a43a|3
+鮮奶油|fresh cream|생크림|生クリーム|#f6efe0|3
+牛奶|milk|우유|ミルク|#f4f1ea|3
+杏仁|almond|아몬드|アーモンド|#d8b48a|3
+栗子|chestnut|밤|栗|#8a5a3a|3
+可可|cocoa|코코아|ココア|#5c3a2a|3
+黑糖|brown sugar|흑설탕|黒糖|#6a3f24|3
+烤棉花糖|toasted marshmallow|구운 마시멜로|焼きマシュマロ|#e8c9a0|3
+奶油餅乾|butter cookie|버터 쿠키|バタークッキー|#e6c27a|3
+剛出爐的吐司|fresh-baked bread|갓 구운 식빵|焼きたての食パン|#d9a86a|3
+麥芽糖|malt syrup|엿|水飴|#d9a03a|3
+布丁|custard pudding|푸딩|プリン|#f0cf6a|3
+榛果|hazelnut|헤이즐넛|ヘーゼルナッツ|#9a6a3a|3
+抹茶|matcha|말차|抹茶|#86a84a|4
+焙茶|hojicha|호지차|ほうじ茶|#9a6a3e|4
+伯爵茶|Earl Grey|얼그레이|アールグレイ|#a8865e|4
+紅茶|black tea|홍차|紅茶|#a24a2e|4
+濃縮咖啡|espresso|에스프레소|エスプレッソ|#3a2418|4
+豆漿|soy milk|두유|豆乳|#efe2c2|4
+米酒|rice wine|쌀술|米酒|#efe6c9|4
+香檳|champagne|샴페인|シャンパン|#ecd9a0|4
+紅酒|red wine|레드 와인|赤ワイン|#6e1424|4
+蘭姆酒|rum|럼|ラム|#8a4a1e|4
+琴酒|gin|진|ジン|#cfe0d9|4
+梅酒|plum wine|매실주|梅酒|#d9a84a|4
+奶茶|milk tea|밀크티|ミルクティー|#c9a07a|4
+麥茶|barley tea|보리차|麦茶|#b8844a|4
+清酒|sake|사케|日本酒|#eef0e6|4
+肉桂|cinnamon|시나몬|シナモン|#a0552e|5
+薑|ginger|생강|生姜|#d7b25a|5
+黑胡椒|black pepper|흑후추|黒胡椒|#3a3434|5
+小豆蔻|cardamom|카다멈|カルダモン|#8fa36a|5
+八角|star anise|팔각|八角|#6a3a2a|5
+薄荷|mint|민트|ミント|#8fd3b6|5
+羅勒|basil|바질|バジル|#5f9a4a|5
+迷迭香|rosemary|로즈마리|ローズマリー|#6c8a6a|5
+番茄葉|tomato leaf|토마토 잎|トマトの葉|#4f8a3a|5
+鼠尾草|sage|세이지|セージ|#8aa38a|5
+百里香|thyme|타임|タイム|#7a9a5a|5
+丁香|clove|정향|クローブ|#5a2e24|5
+紫蘇|shiso|차조기|紫蘇|#6a3a6a|5
+尤加利|eucalyptus|유칼립투스|ユーカリ|#7ab8a8|5
+粉紅胡椒|pink pepper|핑크 페퍼|ピンクペッパー|#e07a8a|5
+雪松|cedar|시더우드|シダー|#8a6a4a|6
+檀香|sandalwood|샌달우드|白檀|#b88a5e|6
+松針|pine needles|솔잎|松葉|#3f6a4a|6
+廣藿香|patchouli|패출리|パチュリ|#5a4430|6
+岩蘭草|vetiver|베티버|ベチバー|#6a6a3a|6
+沉香|agarwood|침향|沈香|#4a3428|6
+麂皮|suede|스웨이드|スエード|#a88a6a|6
+琥珀|amber|앰버|琥珀|#c9832e|6
+麝香|musk|머스크|ムスク|#d9c9b9|6
+焚香|incense|인센스|お香|#8a7a8a|6
+竹子|bamboo|대나무|竹|#9ab86a|6
+檜木|hinoki|편백|檜|#c9a87a|6
+乳香|frankincense|유향|乳香|#d9c08a|6
+橡木桶|oak barrel|오크통|オーク樽|#7a4a2a|6
+柏木|cypress|사이프러스|サイプレス|#4a6a5a|6
+苔蘚|moss|이끼|苔|#5a7a3a|7
+雨後泥土|petrichor|비 온 뒤 흙냄새|雨上がりの土|#6a5a4a|7
+海鹽|sea salt|바다 소금|海塩|#b9d3d9|7
+初雪|first snow|첫눈|初雪|#eef4f6|7
+曬過的棉被|sun-dried quilt|햇볕에 말린 이불|日向の布団|#f3e6c4|7
+肥皂|clean soap|비누|石鹸|#dcecf0|7
+爽身粉|baby powder|베이비 파우더|ベビーパウダー|#f6eef0|7
+舊書頁|old book pages|오래된 책장|古書のページ|#d8c49a|7
+鉛筆屑|pencil shavings|연필 깎은 냄새|鉛筆の削りかす|#b89a6a|7
+剛割的青草|cut grass|갓 벤 풀|刈りたての草|#7ab84a|7
+海風|sea breeze|바닷바람|潮風|#8ab8d0|7
+剛洗好的襯衫|freshly washed shirt|갓 빤 셔츠|洗いたてのシャツ|#e6eef4|7
+冬夜的冷空氣|cold winter night air|겨울밤의 찬 공기|冬の夜気|#a8b8d0|7
+晨露|morning dew|아침 이슬|朝露|#cfe6e0|7
+溪石|river stone|냇돌|川の石|#9aa3a3|7`.split("\n").map(r=>r.split("|"));
+
+const T={
+zh:{title:"在簽字之前",lead:"在臨海，<b>後頸一道咬痕</b>就能把人拴一輩子。進調解室前，先把你自己的底細登記清楚。",hint:"六題測獸種、調一支信息素、填妥基本資料，一鍵帶入 Caveduck 角色設定。",
+stats:[["6","年婚齡"],["1213","號家事調解"],["0","份有效簽名"],["2","名 Alpha 涉案人"]],
+nseal:"臨海地方法院・家事法庭",nh:"強制調解期日<br><em>通知書</em>",np:"開庭前，請依規完成「第二性別與原生獸種」補件登記。本表將同步送交兩造訴訟代理人備查。",nchips:["庭期天候：有雨","入場規範：Alpha 須依規配戴抑制貼","對造代理人：方瑾律師"],
+s1:"正式委任前",s1d:"律師得先摸清當事人的底。照直覺答完這六題，系統會判定你的原生獸種。",sname:"宋遲",sfirm:"恆理聯合律師事務所",online:"線上",
+hello:"遞委任狀之前，我得先了解你。六個問題，照實回答就好，不用想太多。",go:"好，問吧。",q:"Q{n} / 6",pre:"大致有底了。委任書的獸種欄，我先幫你填：",post:"如果不準，或者你想改，隨時跟我說。",retake:"重新回答",
+s2:"信息素氣味採樣",s2d:"一百二十種氣味分成八類。勾選喜歡的類別隨機調配，或是一支一支親手挑。點選欄位上的鎖，就能留住那一味。",lab:"臨海市立醫院・第二性別門診採樣單",cats:"香調分類（可複選，不選就是全部）",pick:"點一種氣味，放進亮起來的那一格",draw:"隨機調香",notes:["前調","中調","尾調"],
+s3:"當事人基本資料",s3d:"標註星號（*）為法院必填欄位，其餘可視個人習慣留白。",bq:"「別緊張，先把名字寫上去就好。剩下的程序，交給我來處理。」",fixed:"系統預設註記：第二性別 Omega。與紀衍之婚姻存續第六年，後頸留有終身標記，目前進入家事強制調解程序。",
+f_name:"姓名",f_nick:"小名",f_gender:"性別",f_species:"獸種",f_hair:"髮型與髮色",f_eyes:"瞳色",f_height:"身高",f_body:"身材",f_other:"補充備註",
+g:["女","男","其他"],ph:{f_name:"例如：林知夏",f_nick:"只有親近的人私下會這樣叫你",f_gother:"請自行填寫",f_hair:"例如：及肩的深黑微捲髮",f_eyes:"例如：偏淡的琥珀色",f_height:"例如：165 cm",f_body:"例如：身形偏瘦，腰線很細",f_other:"職業、生活習慣、怕什麼或喜歡什麼（自由發揮）"},
+s4:"臨海市公民第二性別登記證",s4d:"點擊卡片翻看背面註記。確認無誤後，按下方按鈕一鍵複製設定。",cardT:"第二性別登記證",cardB:"標記登記欄",c_2nd:"第二性別",c_ph:"信息素",c_mark:"標記對象",
+c_status:"婚姻狀態：已婚（家事調解進行中）",c_note:"標記狀態：終身標記（須持確定之離婚判決書，始得預約洗除手術）",c_stamp:"臨海地院<br>家事庭",
+flip:"↻ 點卡片翻面",copy:"一鍵複製人設",copied:"已複製，貼進玩家設定就好",need:"先填姓名喔",endline:"調解室的門已經開了，<br>他們都在裡面等你。",foot:"所有角色皆為成年人・玩家須年滿十八歲",
+out:{head:"【玩家設定】",name:"姓名",nick:"小名",gender:"性別",sec:"第二性別：Omega。與紀衍之結婚第六年，後頸帶有他的終身標記，目前正在打離婚官司。",sp:"原生獸種：{s}，擁有{s}的耳朵與尾巴。",ph:"信息素：{a}、{b}，尾調帶著一點淡淡的{c}。",phs:"前調{a}、中調{b}，尾調帶著一點淡淡的{c}",hair:"髮型與髮色",eyes:"瞳色",height:"身高",body:"身材",other:"補充備註",sep:"："}},
+en:{title:"Before You Sign",lead:"In Linhai, <b>one bite on the nape</b> can tie a person down for life. Before you walk into mediation, put your own particulars on record.",hint:"Six questions for your species, one pheromone blend, your details. One tap into your Caveduck persona.",
+stats:[["6","years married"],["1213","family case no."],["0","valid signatures"],["2","Alphas involved"]],
+nseal:"Linhai District Court · Family Division",nh:"Notice of<br><em>Mandatory Mediation</em>",np:"Before the hearing, please complete the supplementary registration of your second gender and native species. This form will be forwarded to counsel for both parties.",nchips:["Forecast: rain","Entry rule: Alphas must wear suppressant patches","Opposing counsel: Fang Jin, Esq."],
+s1:"Before the Engagement",s1d:"A lawyer has to know his client first. Answer these six on instinct and the system will determine your native species.",sname:"Song Chi 宋遲",sfirm:"Hengli Partners",online:"online",
+hello:"Before I file the engagement, I need to know you. Six questions. Just answer honestly, don't overthink it.",go:"Okay, ask.",q:"Q{n} / 6",pre:"I've got a fair idea. For the species line on the engagement form, I'll put down:",post:"If it's off, or you want to change it, tell me anytime.",retake:"Answer again",
+s2:"Pheromone Sampling",s2d:"One hundred twenty scents in eight families. Pick the families you like and blend at random, or choose each note by hand. Tap a slot's lock to keep that note.",lab:"Linhai Municipal Hospital · Second Gender Clinic Sample Slip",cats:"Scent families (multi-select; none means all)",pick:"Tap a scent to drop it into the glowing slot",draw:"Random blend",notes:["TOP","HEART","BASE"],
+s3:"Client Particulars",s3d:"Fields marked * are required by the court; leave the rest blank if you like.",bq:"\"Relax. Just write your name first. I'll handle the rest of the procedure.\"",fixed:"System note: second gender Omega. Sixth year of marriage to Ji Yanzhi (紀衍之), permanent mark on the nape, currently in mandatory family mediation.",
+f_name:"Name",f_nick:"Pet name",f_gender:"Gender",f_species:"Species",f_hair:"Hair",f_eyes:"Eyes",f_height:"Height",f_body:"Build",f_other:"Notes",
+g:["Female","Male","Other"],ph:{f_name:"e.g. Lin Zhixia",f_nick:"Only those close to you use it, in private",f_gother:"Please specify",f_hair:"e.g. shoulder-length, deep black soft waves",f_eyes:"e.g. a pale amber",f_height:"e.g. 165 cm",f_body:"e.g. on the slim side, very narrow waist",f_other:"Job, habits, fears or likes (anything goes)"},
+s4:"Linhai Citizen Second Gender ID",s4d:"Tap the card to read the notes on the back. Once everything's right, copy with the button below.",cardT:"SECOND GENDER ID",cardB:"MARK REGISTRY",c_2nd:"2nd gender",c_ph:"Scent",c_mark:"MARKED BY",
+c_status:"Marital status: married (family mediation in progress)",c_note:"Mark status: permanent (removal surgery may be booked only with a final divorce judgment)",c_stamp:"FAMILY<br>COURT",
+flip:"↻ tap to flip",copy:"Copy persona",copied:"Copied. Paste it into your persona.",need:"Please fill in a name first",endline:"The mediation room door is open.<br>They're both inside, waiting for you.",foot:"All characters are adults · Players must be 18+",
+out:{head:"[Persona]",name:"Name",nick:"Pet name",gender:"Gender",sec:"Second gender: Omega. Sixth year married to Ji Yanzhi (紀衍之), carries his permanent mark on the nape, currently fighting a divorce case.",sp:"Native species: {s}, with {s} ears and tail.",ph:"Pheromone: {a} and {b}, with a faint trace of {c} at the base.",phs:"Top {a}, heart {b}, a faint trace of {c} at the base",hair:"Hair",eyes:"Eyes",height:"Height",body:"Build",other:"Notes",sep:": "}},
+ko:{title:"서명하기 전에",lead:"임해에서는 <b>목덜미의 잇자국 하나</b>로 평생 묶일 수 있어요. 조정실에 들어가기 전에, 당신이 누구인지 먼저 등록하세요.",hint:"여섯 문제로 종족 감정, 페로몬 한 병 조향, 기본 정보 작성. 원터치로 Caveduck 페르소나에.",
+stats:[["6","년 결혼"],["1213","호 가사 조정"],["0","건의 유효 서명"],["2","명의 알파 관계인"]],
+nseal:"임해지방법원 · 가사부",nh:"강제 조정 기일<br><em>통지서</em>",np:"출석 전, 규정에 따라 「제2성별 및 원종족」 보완 등록을 완료해 주세요. 본 서류는 양측 소송대리인에게 함께 송부됩니다.",nchips:["기일 날씨: 비","입장 규정: 알파는 억제 패치 착용 필수","상대측 대리인: 방근 변호사"],
+s1:"정식 위임 전",s1d:"변호사는 의뢰인을 먼저 파악해야 해요. 직감대로 여섯 문제에 답하면 원종족이 판정됩니다.",sname:"송지 宋遲",sfirm:"항리 합동 법률사무소",online:"온라인",
+hello:"위임장을 내기 전에 당신을 알아야 해요. 질문 여섯 개. 솔직하게 답하면 돼요, 너무 고민하지 말고.",go:"좋아요, 물어봐요.",q:"Q{n} / 6",pre:"대충 감이 와요. 위임서의 종족란은 일단 이렇게 적을게요:",post:"안 맞거나 바꾸고 싶으면, 언제든 말해요.",retake:"다시 답하기",
+s2:"페로몬 향 채취",s2d:"120가지 향, 여덟 계열. 좋아하는 계열을 골라 무작위로 조향하거나, 하나씩 직접 고르세요. 칸의 자물쇠를 누르면 그 향이 고정돼요.",lab:"임해시립병원 · 제2성별 클리닉 채취지",cats:"향 계열 (복수 선택, 선택 안 하면 전체)",pick:"향을 누르면 불이 켜진 칸에 들어가요",draw:"랜덤 조향",notes:["탑","미들","베이스"],
+s3:"당사자 기본 정보",s3d:"별표(*)는 법원 필수 항목이며, 나머지는 비워 두어도 돼요.",bq:"「긴장하지 마요. 이름만 먼저 적으면 돼요. 남은 절차는 내가 처리할게요.」",fixed:"시스템 기본 주기: 제2성별 오메가. 지연지(紀衍之)와 혼인 6년째, 목덜미에 영구 각인, 현재 가사 강제 조정 절차 중.",
+f_name:"이름",f_nick:"애칭",f_gender:"성별",f_species:"종족",f_hair:"헤어",f_eyes:"눈동자",f_height:"키",f_body:"체형",f_other:"추가 메모",
+g:["여성","남성","기타"],ph:{f_name:"예: 린즈샤",f_nick:"가까운 사람만 사적으로 부르는 이름",f_gother:"직접 입력",f_hair:"예: 어깨까지 오는 짙은 흑발 웨이브",f_eyes:"예: 옅은 호박색",f_height:"예: 165 cm",f_body:"예: 마른 편, 허리선이 가늘다",f_other:"직업, 생활 습관, 무서워하거나 좋아하는 것 (자유롭게)"},
+s4:"임해시민 제2성별 등록증",s4d:"카드를 누르면 뒷면 주기를 볼 수 있어요. 확인 후 아래 버튼으로 원터치 복사하세요.",cardT:"제2성별 등록증",cardB:"각인 등록란",c_2nd:"제2성별",c_ph:"페로몬",c_mark:"각인 대상",
+c_status:"혼인 상태: 기혼 (가사 조정 진행 중)",c_note:"각인 상태: 영구 각인 (확정 이혼 판결서가 있어야 제거 수술 예약 가능)",c_stamp:"가정<br>법원",
+flip:"↻ 눌러서 뒤집기",copy:"페르소나 복사",copied:"복사 완료. 페르소나에 붙여넣으세요.",need:"이름을 먼저 입력해 주세요",endline:"조정실 문이 열렸어요.<br>그들은 안에서 당신을 기다리고 있어요.",foot:"모든 캐릭터는 성인입니다 · 18세 이상만 이용 가능",
+out:{head:"[페르소나]",name:"이름",nick:"애칭",gender:"성별",sec:"제2성별: 오메가. 지연지(紀衍之)와 결혼 6년째, 목덜미에 그의 영구 각인이 있으며 현재 이혼 소송 중.",sp:"원종족: {s}. {s}의 귀와 꼬리가 있다.",ph:"페로몬: {a}, {b}, 끝에 옅게 남는 {c}.",phs:"탑 {a}, 미들 {b}, 끝에 옅게 남는 {c}",hair:"헤어",eyes:"눈동자",height:"키",body:"체형",other:"추가 메모",sep:": "}},
+ja:{title:"署名の前に",lead:"臨海では、<b>うなじの噛み痕ひとつ</b>で一生縛られる。調停室に入る前に、まず自分の素性を登録して。",hint:"六問で獣種鑑定、フェロモンを一本調香、基本情報を入力。ワンタップでCaveduckのペルソナへ。",
+stats:[["6","年の結婚"],["1213","号 家事調停"],["0","通の有効な署名"],["2","名のα関係者"]],
+nseal:"臨海地方裁判所・家事部",nh:"強制調停期日<br><em>通知書</em>",np:"出廷前に、規定に従い「第二性別および原種」の補充登録を済ませてください。本書は両当事者の代理人にも送付されます。",nchips:["期日の天候：雨","入場規定：αは抑制パッチ着用必須","相手方代理人：方瑾弁護士"],
+s1:"正式委任の前に",s1d:"弁護士はまず依頼人を知らなければならない。直感で六問に答えれば、原種が判定される。",sname:"宋遲",sfirm:"恒理合同法律事務所",online:"オンライン",
+hello:"委任状を出す前に、あなたのことを知っておきたい。質問は六つ。正直に答えればいい、考えすぎないで。",go:"うん、聞いて。",q:"Q{n} / 6",pre:"だいたい分かった。委任状の獣種欄は、ひとまずこう書いておく：",post:"合っていなかったり、変えたかったら、いつでも言って。",retake:"答え直す",
+s2:"フェロモン採取",s2d:"百二十種の香りを八つの系統に。好きな系統を選んでランダムに調香するか、一つずつ手で選んで。枠の鍵をタップすると、その香りを固定できる。",lab:"臨海市立病院・第二性別外来 採取票",cats:"香りの系統（複数選択可、未選択ならすべて）",pick:"香りをタップすると、光っている枠に入る",draw:"ランダム調香",notes:["トップ","ミドル","ラスト"],
+s3:"当事者の基本情報",s3d:"＊印は裁判所の必須欄、ほかは空欄でも構わない。",bq:"「緊張しなくていい。まず名前を書いて。残りの手続きは俺がやる。」",fixed:"システム既定の注記：第二性別オメガ。紀衍之との婚姻六年目、うなじに終身の印、現在家事強制調停中。",
+f_name:"名前",f_nick:"呼び名",f_gender:"性別",f_species:"獣種",f_hair:"髪型・髪色",f_eyes:"瞳の色",f_height:"身長",f_body:"体型",f_other:"補足メモ",
+g:["女性","男性","その他"],ph:{f_name:"例：林知夏",f_nick:"親しい人だけが二人きりの時に呼ぶ名前",f_gother:"自由入力",f_hair:"例：肩までの深い黒の緩いウェーブ",f_eyes:"例：淡めの琥珀色",f_height:"例：165 cm",f_body:"例：細身、ウエストがとても細い",f_other:"仕事、生活習慣、苦手なものや好きなもの（自由に）"},
+s4:"臨海市民 第二性別登録証",s4d:"カードをタップすると裏の注記が見られる。確認したら下のボタンでワンタップコピー。",cardT:"第二性別登録証",cardB:"番登録欄",c_2nd:"第二性別",c_ph:"フェロモン",c_mark:"番の相手",
+c_status:"婚姻状況：既婚（家事調停中）",c_note:"印の状態：終身の印（確定した離婚判決書があって初めて除去手術を予約できる）",c_stamp:"家庭<br>裁判所",
+flip:"↻ タップで裏返す",copy:"ペルソナをコピー",copied:"コピーしました。ペルソナに貼り付けて。",need:"先に名前を入力してね",endline:"調停室の扉はもう開いている。<br>二人とも中で、あなたを待っている。",foot:"登場人物は全員成人です・18歳以上限定",
+out:{head:"【ペルソナ】",name:"名前",nick:"呼び名",gender:"性別",sec:"第二性別：オメガ。紀衍之と結婚して六年目、うなじに彼の終身の印があり、現在離婚訴訟中。",sp:"原種：{s}。{s}の耳と尻尾を持つ。",ph:"フェロモン：{a}、{b}、ラストにほのかな{c}。",phs:"トップに{a}、ミドルに{b}、ラストにほのかな{c}",hair:"髪型・髪色",eyes:"瞳の色",height:"身長",body:"体型",other:"補足メモ",sep:"："}}};
+const LI={zh:0,en:1,ko:2,ja:3};
+let L="zh",ans=[],qi=-1,sp=null,ph=[0,1,2],locked=[0,0,0],gender=0,busy=false;
+const $=s=>document.querySelector(s),tr=k=>T[L][k];
+const SAV="https://cdn.caveduck.io/charim-standard/15f7280e-0a79-41c6-bf8d-33148c08c70c";
+function scn(i){return S[i][LI[L]]}
+function applyLang(){
+  document.documentElement.lang={zh:"zh-Hant",en:"en",ko:"ko",ja:"ja"}[L];
+  document.querySelectorAll("[data-t]").forEach(e=>{const v=tr(e.dataset.t);if(typeof v==="string")e.innerHTML=v});
+  document.querySelectorAll("#lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===L));
+  $("#stats").innerHTML=tr("stats").map((s,i)=>`<div><b class="c${i+1}">${s[0]}</b><span>${s[1]}</span></div>`).join("");
+  $("#nchips").innerHTML=tr("nchips").map(c=>`<span>${c}</span>`).join("");
+  for(const[k,v]of Object.entries(tr("ph"))){const el=$("#"+k);if(el)el.placeholder=v}
+  document.querySelectorAll("#gnd button").forEach((b,i)=>{b.textContent=tr("g")[i];b.classList.toggle("on",i===gender)});
+  const sel=$("#f_species");sel.innerHTML=SP.map(s=>`<option value="${s.id}">${s.n[L]}</option>`).join("");if(sp)sel.value=sp;else sel.selectedIndex=-1;
+  rebuildChat();renderRows();update();
+}
+/* chat */
+function bubble(html,me,extra){setTimeout(()=>{const l=$("#log");if(l)l.scrollTop=1e5},400);const d=document.createElement("div");d.className="msg"+(me?" me":"")+(extra?" "+extra:"");d.innerHTML=(me?"":`<div class="av" style="background-image:url(${SAV})"></div>`)+`<div class="bub">${html}</div>`;$("#log").appendChild(d);$("#log").scrollTop=1e5;return d}
+function reps(list){$("#rep").innerHTML="";list.forEach(([t,f])=>{const b=document.createElement("button");b.innerHTML=t;b.onclick=f;$("#rep").appendChild(b)})}
+function say(html,cb){busy=true;reps([]);const t=bubble("<i></i><i></i><i></i>",false,"typing");setTimeout(()=>{t.remove();bubble(html);busy=false;cb&&cb()},650)}
+function sticker(){const d=document.createElement("div");d.className="msg sticker";d.innerHTML=`<div class="av" style="background-image:url(${SAV})"></div><div class="bub"><img class="stk" src="img/song.webp" alt=""></div>`;$("#log").appendChild(d);setTimeout(()=>$("#log").scrollTop=1e5,50)}
+function qHTML(i){return `<span class="qn">${tr("q").replace("{n}",i+1)}</span>${Q[i].q[L]}`}
+function resHTML(){const s=SP.find(x=>x.id===sp);return `<div class="spcard"><div class="st">Ω OK</div><img class="chibi" src="img/${s.id}.webp" alt=""><div class="k">SPECIES</div><b>${s.n[L]}</b><i>${s.l}</i><p>${s.b[L]}</p></div>`}
+function resReps(){reps([[`<select class="sel" onclick="event.stopPropagation()" onchange="setSp(this.value,true)">${SP.map(x=>`<option value="${x.id}" ${x.id===sp?"selected":""}>${x.n[L]}</option>`).join("")}</select>`,()=>{}],["↺ "+tr("retake"),startQuiz],["→ "+tr("s2"),()=>location.hash="#s2"]])}
+function rebuildChat(){
+  $("#log").innerHTML="";bubble(tr("hello"));
+  if(qi<0){reps([[tr("go"),startQuiz]]);return}
+  bubble(tr("go"),true);
+  for(let i=0;i<Math.min(qi,Q.length);i++){bubble(qHTML(i));bubble(Q[i].o[ans[i]][0][L],true)}
+  if(qi<Q.length){bubble(qHTML(qi));askReps()}else{bubble(tr("pre"));bubble(resHTML());bubble(tr("post"));sticker();resReps()}
+}
+function askReps(){reps(Q[qi].o.map((o,i)=>[o[0][L],()=>answer(i)]))}
+function startQuiz(){if(busy)return;ans=[];qi=0;$("#log").innerHTML="";bubble(tr("hello"));bubble(tr("go"),true);say(qHTML(0),askReps)}
+function answer(i){if(busy)return;ans[qi]=i;bubble(Q[qi].o[i][0][L],true);qi++;
+  if(qi<Q.length){say(qHTML(qi),askReps)}else{
+    const sc={};SP.forEach(s=>sc[s.id]=Math.random()*.1);ans.forEach((a,k)=>Q[k].o[a][1].forEach((id,j)=>sc[id]+=j?1:1.2));
+    sp=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0];$("#f_species").value=sp;update();
+    say(tr("pre"),()=>say(resHTML(),()=>say(tr("post"),()=>{setTimeout(()=>{sticker();resReps()},500)})))}}
+function setSp(v,fromChat){sp=v;$("#f_species").value=v;update();if(fromChat){const cards=document.querySelectorAll(".spcard");const c=cards[cards.length-1];if(c)c.outerHTML=resHTML()}}
+/* bench */
+let act=0,cats=[];
+function pool(){return S.map((s,i)=>i).filter(i=>!cats.length||cats.includes(+S[i][5]))}
+function renderCats(){$("#cats").innerHTML=CAT.map((c,i)=>`<button data-c="${i}" class="${cats.includes(i)?"on":""}" style="--c:${c.c}"><i></i>${c[L]}</button>`).join("");renderPal()}
+function renderPal(){$("#pal").innerHTML=pool().map(i=>`<button data-s="${i}" class="${ph.includes(i)?"used":""}"><i style="background:${S[i][4]}"></i>${scn(i)}</button>`).join("");$("#cnt").textContent=pool().length+" / "+S.length}
+function renderRows(){
+  $("#slots").innerHTML=[0,1,2].map(i=>`<div class="slot ${i===act?"act":""} ${locked[i]?"locked":""}" data-i="${i}"><span class="n">${tr("notes")[i]}</span><button class="lk" data-l="${i}">${locked[i]?"●":"○"}</button><div class="v">${scn(ph[i])}</div><span class="dot" style="background:${S[ph[i]][4]}"></span></div>`).join("");
+  const o=$("#orb");["a","b","c"].forEach((k,i)=>o.style.setProperty("--"+k,S[ph[i]][4]));
+  $("#scentLine").textContent=tr("out").phs.replace("{a}",scn(ph[0])).replace("{b}",scn(ph[1])).replace("{c}",scn(ph[2]));
+  renderCats();
+}
+function nextAct(){for(let k=1;k<=3;k++){const j=(act+k)%3;if(!locked[j])return j}return act}
+function place(i){if(locked[act]){act=nextAct();if(locked[act])return}const other=ph.indexOf(i);if(other>-1&&other!==act){if(locked[other])return;ph[other]=ph[act]}ph[act]=i;act=nextAct();renderRows();update()}
+function rnd(){const p=pool();let r=[...ph];for(let i=0;i<3;i++){if(locked[i])continue;let n,g=0;do{n=p[Math.floor(Math.random()*p.length)];g++}while(r.some((x,j)=>j!==i&&x===n)&&g<60);r[i]=n}return r}
+function draw(){const target=rnd();const el=[...document.querySelectorAll(".slot")];let t=0;const p=pool();
+  el.forEach((r,i)=>{if(!locked[i])r.classList.add("spin")});
+  const iv=setInterval(()=>{t++;el.forEach((r,i)=>{if(locked[i])return;if(t<6+i*4)r.querySelector(".v").textContent=scn(p[Math.floor(Math.random()*p.length)]);else r.classList.remove("spin")});
+    if(t>=15){clearInterval(iv);ph=target;renderRows();update()}},70)}
+/* form + card */
+const val=id=>$("#"+id).value.trim();
+const gtxt=()=>gender===2?(val("f_gother")||tr("g")[2]):tr("g")[gender];
+function persona(){const o=tr("out"),sep=o.sep,s=SP.find(x=>x.id===sp),lines=[o.head];const add=(k,v)=>{if(v)lines.push(o[k]+sep+v)};
+  add("name",val("f_name"));add("nick",val("f_nick"));add("gender",gtxt());lines.push(o.sec);
+  if(s)lines.push(o.sp.replaceAll("{s}",s.n[L]));lines.push(o.ph.replace("{a}",scn(ph[0])).replace("{b}",scn(ph[1])).replace("{c}",scn(ph[2])));
+  add("hair",val("f_hair"));add("eyes",val("f_eyes"));add("height",val("f_height"));add("body",val("f_body"));add("other",val("f_other"));return lines.join("\n")}
+function update(){const s=SP.find(x=>x.id===sp);
+  $("#c_name").textContent=val("f_name")||"—";$("#c_gender").textContent=gtxt();$("#c_species").textContent=s?s.n[L]:"—";
+  const pb=$("#c_ph_box");if(s){pb.classList.add("has");pb.innerHTML=`<img src="img/${s.id}.webp" alt="">`}else{pb.classList.remove("has");pb.innerHTML=`<span id="c_sp">Ω</span>`}$("#c_ph").textContent=ph.map(scn).join(" · ");
+  const b=$("#c_ph_box");b.style.setProperty("--a",S[ph[0]][4]);b.style.setProperty("--b",S[ph[2]][4]);
+  $("#mrz").textContent=`ID<LHC<OMEGA<<${(s?s.l:"UNKNOWN").toUpperCase().replace(/\s/g,"<")}<<1213<<<<<<<<<<<<<<<<<<<<`;
+  $("#out").textContent=persona()}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)}
+async function copy(){if(!val("f_name")){toast(tr("need"));$("#f_name").focus();return}const txt=persona();
+  try{await navigator.clipboard.writeText(txt)}catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove()}toast(tr("copied"))}
+function clock(){const d=new Date();$("#clock").textContent="臨海 "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+$("#lang").onclick=e=>{const b=e.target.closest("button");if(!b||busy)return;L=b.dataset.l;try{localStorage.setItem("lh_lang",L)}catch(_){}applyLang()};
+$("#gnd").onclick=e=>{const b=e.target.closest("button");if(!b)return;gender=+b.dataset.g;$("#f_gother").style.display=gender===2?"block":"none";document.querySelectorAll("#gnd button").forEach((x,i)=>x.classList.toggle("on",i===gender));update()};
+$("#slots").onclick=e=>{const l=e.target.closest(".lk");if(l){const i=+l.dataset.l;locked[i]=locked[i]?0:1;if(locked[i]&&act===i)act=nextAct();renderRows();return}const s=e.target.closest(".slot");if(!s)return;act=+s.dataset.i;renderRows()};
+$("#cats").onclick=e=>{const b=e.target.closest("button");if(!b)return;const i=+b.dataset.c;cats=cats.includes(i)?cats.filter(x=>x!==i):[...cats,i];renderCats()};
+$("#pal").onclick=e=>{const b=e.target.closest("button");if(!b)return;place(+b.dataset.s)};
+$("#draw").onclick=draw;$("#copy").onclick=copy;$("#card").onclick=()=>$("#card").classList.toggle("flip");
+$("#f_species").onchange=e=>setSp(e.target.value,true);
+document.querySelectorAll("input,textarea").forEach(el=>el.addEventListener("input",update));
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+try{const s=localStorage.getItem("lh_lang");if(s&&T[s])L=s;else{const n=(navigator.language||"").toLowerCase();L=n.startsWith("ko")?"ko":n.startsWith("ja")?"ja":n.startsWith("en")?"en":"zh"}}catch(_){}
+ph=rnd();clock();setInterval(clock,15000);applyLang();
+</script>
+</body>
+</html>
